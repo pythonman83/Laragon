@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Complet Laragon - Installation et MySQL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --laragon-blue: #0e7490;
+            --laragon-purple: #7c3aed;
+            --mysql-orange: #e48e00;
+            --success-green: #10b981;
+            --dark-bg: #1e1e1e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+        }
+
+        .hero-section {
+            padding: 60px 0 40px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .laragon-logo {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #e0e0e0;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--laragon-purple);
+        }
+
+        .step-header {
+            background: linear-gradient(135deg, var(--laragon-blue), var(--laragon-purple));
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .step-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .step-body {
+            padding: 30px;
+        }
+
+        .info-box {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid var(--success-green);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-box {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid var(--mysql-orange);
+            overflow-x: auto;
+        }
+
+        .code-box code {
+            color: #a9dc76;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.3), rgba(124, 58, 237, 0.3));
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screenshot-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .command-line {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+
+        .table-custom {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-custom table {
+            color: #ffffff;
+            margin-bottom: 0;
+        }
+
+        .table-custom thead {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .table-custom tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .badge-tip {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 9999;
+        }
+
+        .progress-bar-custom {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-green), var(--laragon-purple));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quick-nav {
+            position: sticky;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .quick-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .laragon-logo {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .step-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .step-title {
+                font-size: 1.4rem;
+            }
+
+            .quick-nav {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .icon-large {
+            font-size: 3rem;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar-custom" id="progressBar"></div>
+    </div>
+
+    <div class="hero-section">
+        <div class="container">
+            <div class="laragon-logo">🚀</div>
+            <h1 class="hero-title">Guide complet Laragon</h1>
+            <p class="hero-subtitle">De l'installation à la création de votre première base de données MySQL</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="quick-nav">
+                    <h5 class="mb-3">📋 Navigation Rapide</h5>
+                    <a href="#intro">Introduction</a>
+                    <a href="#download">Téléchargement</a>
+                    <a href="#install">Installation</a>
+                    <a href="#start">Premier Démarrage</a>
+                    <a href="#database">Créer une BDD</a>
+                    <a href="#phpmyadmin">phpMyAdmin</a>
+                    <a href="#tips">Conseils</a>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <!-- Introduction -->
+                <div id="intro" class="intro-card">
+                    <h2><span class="icon-large">📖</span>Qu'est-ce que Laragon ?</h2>
+                    <p class="mt-3">Laragon est un environnement de développement local portable, rapide et puissant pour Windows. Il permet de créer facilement des applications web sans configuration complexe.</p>
+                    
+                    <h4 class="mt-4">Pourquoi choisir Laragon ?</h4>
+                    <ul class="feature-list mt-3">
+                        <li>Installation en un clic, aucune configuration manuelle</li>
+                        <li>Très rapide et léger (contrairement à XAMPP ou WAMP)</li>
+                        <li>Gère automatiquement les hôtes virtuels</li>
+                        <li>Inclut Apache, MySQL, PHP, Node.js, Git et plus</li>
+                        <li>Interface moderne et intuitive</li>
+                        <li>Parfait pour débutants et professionnels</li>
+                    </ul>
+
+                    <div class="info-box mt-4">
+                        <h5>💡 À savoir</h5>
+                        <p class="mb-0">Laragon crée automatiquement des URL comme <code>monprojet.test</code> pour vos projets, ce qui est beaucoup plus pratique que <code>localhost/monprojet</code></p>
+                    </div>
+                </div>
+
+                <!-- Étape 1: Téléchargement -->
+                <div id="download" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h2 class="step-title">Télécharger Laragon</h2>
+                            <p class="mb-0">Obtenir la dernière version officielle</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>Instructions de téléchargement :</h4>
+                        
+                        <ol class="mt-3">
+                            <li class="mb-3">
+                                <strong>Rendez-vous sur le site officiel :</strong>
+                                <div class="code-box mt-2">
+                                    <code>https://laragon.org/download/</code>
+                                </div>
+                            </li>
+                            
+                            <li class="mb-3">
+                                <strong>Choisissez votre version :</strong>
+                                <div class="table-custom mt-2">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Version</th>
+                                                <th>Taille</th>
+                                                <th>Recommandé pour</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Laragon Lite</strong></td>
+                                                <td>~80 MB</td>
+                                                <td>Installation minimale</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Laragon Full</strong> ⭐</td>
+                                                <td>~180 MB</td>
+                                                <td>Installation complète (recommandé)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+
+                            <li class="mb-3">
+                                <strong>Cliquez sur le bouton de téléchargement</strong>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-download btn-lg">
+                                        📥 Télécharger Laragon Full
+                                    </button>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="warning-box mt-4">
+                            <h5>⚠️ Important</h5>
+                            <p class="mb-0">Assurez-vous de télécharger depuis le site officiel <strong>laragon.org</strong> uniquement pour éviter les versions modifiées ou malveillantes.</p>
+                        </div>
+
+                        <div class="screenshot-placeholder">
+                            <div class="screenshot-icon">🖼️</div>
+                            <p>Capture d'écran : Page de téléchargement de Laragon</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 2: Installation -->
+                <div id="install" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h2 class="step-title">Installer Laragon</h2>
+                            <p class="mb-0">Processus d'installation simple et rapide</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>Étapes d'installation :</h4>
+
+                        <ol class="mt-3">
+                            <li class="mb-4">
+                                <strong>Lancez le fichier téléchargé</strong>
+                                <p>Double-cliquez sur <code>laragon-wamp.exe</code></p>
+                                <div class="screenshot-placeholder">
+                                    <div class="screenshot-icon">📦</div>
+                                    <p>Fichier d'installation Laragon</p>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Choisissez le répertoire d'installation</strong>
+                                <div class="info-box">
+                                    <p class="mb-2"><strong>Recommandé :</strong></p>
+                                    <div class="code-box">
+                                        <code>C:\laragon</code>
+                                    </div>
+                                    <p class="mb-0 mt-2"><span class="badge-tip">💡 Astuce</span> Évitez les chemins avec espaces ou caractères spéciaux</p>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Cochez les options recommandées</strong>
+                                <ul class="feature-list mt-2">
+                                    <li>☑️ Ajouter Laragon au menu Démarrer</li>
+                                    <li>☑️ Lancer automatiquement au démarrage (optionnel)</li>
+                                    <li>☑️ Ajouter au PATH système</li>
+                                </ul>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Cliquez sur "Installer"</strong>
+                                <p>L'installation prendra 2-3 minutes</p>
+                                <div class="screenshot-placeholder">
+                                    <div class="screenshot-icon">⚙️</div>
+                                    <p>Progression de l'installation</p>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Terminer l'installation</strong>
+                                <p>Cliquez sur "Terminer" et lancez Laragon</p>
+                            </li>
+                        </ol>
+
+                        <div class="warning-box">
+                            <h5>⚠️ Attention</h5>
+                            <p class="mb-0">Si vous avez déjà XAMPP, WAMP ou un autre serveur local installé, arrêtez-les avant de lancer Laragon pour éviter les conflits de ports (80 et 3306).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 3: Premier Démarrage -->
+                <div id="start" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h2 class="step-title">Premier Démarrage</h2>
+                            <p class="mb-0">Découvrez l'interface de Laragon</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>Lancer Laragon :</h4>
+
+                        <ol class="mt-3">
+                            <li class="mb-4">
+                                <strong>Ouvrez Laragon</strong>
+                                <p>Cherchez "Laragon" dans le menu Démarrer et lancez l'application</p>
+                                <div class="screenshot-placeholder">
+                                    <div class="screenshot-icon">🖥️</div>
+                                    <p>Interface principale de Laragon</p>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Démarrer tous les services</strong>
+                                <p>Cliquez sur le bouton <strong>"Démarrer tout"</strong> (en bas à droite)</p>
+                                <div class="info-box">
+                                    <p><strong>Services qui vont démarrer :</strong></p>
+                                    <ul class="mb-0">
+                                        <li>✓ Apache (serveur web)</li>
+                                        <li>✓ MySQL (base de données)</li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Vérifier que tout fonctionne</strong>
+                                <p>Les services doivent afficher un statut vert/actif</p>
+                                <div class="screenshot-placeholder">
+                                    <div class="screenshot-icon">✅</div>
+                                    <p>Services actifs (vert)</p>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Tester l'accès web</strong>
+                                <p>Cliquez droit sur Laragon → <strong>"Web"</strong> ou tapez dans votre navigateur :</p>
+                                <div class="code-box">
+                                    <code>http://localhost</code>
+                                </div>
+                                <p class="mt-2">Vous devriez voir la page d'accueil de Laragon</p>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h5>💡 Navigation dans Laragon</h5>
+                            <p><strong>Clic droit sur l'icône Laragon</strong> pour accéder à :</p>
+                            <ul class="mb-0">
+                                <li><strong>Web</strong> : Ouvrir localhost dans le navigateur</li>
+                                <li><strong>Root</strong> : Ouvrir le dossier des projets (C:\laragon\www)</li>
+                                <li><strong>MySQL</strong> : Accéder à la console MySQL</li>
+                                <li><strong>Terminal</strong> : Ouvrir un terminal Cmder</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 4: Créer une Base de Données -->
+                <div id="database" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h2 class="step-title">Créer une Base de Données MySQL</h2>
+                            <p class="mb-0">Méthodes simples pour créer votre première BDD</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>🎯 Méthode 1 : Via le menu rapide (PLUS SIMPLE)</h4>
+                        
+                        <ol class="mt-3">
+                            <li class="mb-3">
+                                <strong>Clic droit sur Laragon</strong> → <strong>MySQL</strong> → <strong>Create database</strong>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Entrez le nom de votre base de données</strong>
+                                <div class="code-box mt-2">
+                                    <code>ma_premiere_bdd</code>
+                                </div>
+                                <p class="mt-2"><span class="badge-tip">💡 Conseil</span> Utilisez des noms en minuscules sans espaces (utilisez _ à la place)</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Appuyez sur Entrée</strong>
+                                <p>La base de données est créée instantanément ! ✅</p>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder mt-4 mb-4">
+                            <div class="screenshot-icon">🗄️</div>
+                            <p>Menu MySQL de Laragon</p>
+                        </div>
+
+                        <h4 class="mt-5">🎯 Méthode 2 : Via HeidiSQL (INTERFACE GRAPHIQUE)</h4>
+                        
+                        <ol class="mt-3">
+                            <li class="mb-3">
+                                <strong>Ouvrir HeidiSQL</strong>
+                                <p>Clic droit sur Laragon → <strong>MySQL</strong> → <strong>HeidiSQL</strong></p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Connexion automatique</strong>
+                                <p>HeidiSQL se connecte automatiquement avec les paramètres :</p>
+                                <div class="table-custom mt-2">
+                                    <table class="table">
+                                        <tr>
+                                            <td><strong>Hôte :</strong></td>
+                                            <td>localhost</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Utilisateur :</strong></td>
+                                            <td>root</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mot de passe :</strong></td>
+                                            <td>(vide)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Port :</strong></td>
+                                            <td>3306</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Créer la base de données</strong>
+                                <p>Clic droit dans le panneau de gauche → <strong>"Créer nouveau"</strong> → <strong>"Base de données"</strong></p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Configurer la base</strong>
+                                <ul class="mt-2">
+                                    <li><strong>Nom :</strong> ma_premiere_bdd</li>
+                                    <li><strong>Jeu de caractères :</strong> utf8mb4</li>
+                                    <li><strong>Interclassement :</strong> utf8mb4_unicode_ci</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Valider</strong>
+                                <p>Cliquez sur OK, votre base est créée ! 🎉</p>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder mt-4 mb-4">
+                            <div class="screenshot-icon">💻</div>
+                            <p>Interface HeidiSQL</p>
+                        </div>
+
+                        <h4 class="mt-5">🎯 Méthode 3 : Via la ligne de commande (POUR LES PROS)</h4>
+                        
+                        <ol class="mt-3">
+                            <li class="mb-3">
+                                <strong>Ouvrir la console MySQL</strong>
+                                <p>Clic droit sur Laragon → <strong>MySQL</strong> → <strong>MySQL console</strong></p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Entrer le mot de passe</strong>
+                                <p>Par défaut, appuyez simplement sur <strong>Entrée</strong> (pas de mot de passe)</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Créer la base de données</strong>
+                                <div class="command-line mt-2">
+                                    CREATE DATABASE ma_premiere_bdd CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Vérifier la création</strong>
+                                <div class="command-line mt-2">
+                                    SHOW DATABASES;
+                                </div>
+                                <p class="mt-2">Vous devriez voir votre base dans la liste ✅</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Sélectionner votre base</strong>
+                                <div class="command-line mt-2">
+                                    USE ma_premiere_bdd;
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="info-box mt-4">
+                            <h5>💡 Exemple : Créer une table</h5>
+                            <p>Une fois votre base créée, vous pouvez créer des tables :</p>
+                            <div class="command-line">
+CREATE TABLE utilisateurs (<br>
+&nbsp;&nbsp;id INT AUTO_INCREMENT PRIMARY KEY,<br>
+&nbsp;&nbsp;nom VARCHAR(100) NOT NULL,<br>
+&nbsp;&nbsp;email VARCHAR(100) UNIQUE NOT NULL,<br>
+&nbsp;&nbsp;date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP<br>
+);
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 5: phpMyAdmin -->
+                <div id="phpmyadmin" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h2 class="step-title">Accéder à phpMyAdmin</h2>
+                            <p class="mb-0">Interface web pour gérer vos bases de données</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>Installation et accès à phpMyAdmin :</h4>
+
+                        <div class="warning-box">
+                            <h5>ℹ️ Information</h5>
+                            <p class="mb-0">phpMyAdmin n'est pas inclus par défaut dans Laragon, mais son installation est très simple !</p>
+                        </div>
+
+                        <ol class="mt-4">
+                            <li class="mb-4">
+                                <strong>Télécharger phpMyAdmin</strong>
+                                <p>Clic droit sur Laragon → <strong>Tools</strong> → <strong>Quick add</strong> → <strong>phpMyAdmin</strong></p>
+                                <p class="mt-2">Laragon va automatiquement télécharger et installer phpMyAdmin</p>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Accéder à phpMyAdmin</strong>
+                                <p>Dans votre navigateur, tapez :</p>
+                                <div class="code-box">
+                                    <code>http://localhost/phpmyadmin</code>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Se connecter</strong>
+                                <div class="table-custom">
+                                    <table class="table">
+                                        <tr>
+                                            <td><strong>Utilisateur :</strong></td>
+                                            <td>root</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mot de passe :</strong></td>
+                                            <td>(laissez vide)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </li>
+
+                            <li class="mb-4">
+                                <strong>Utiliser phpMyAdmin</strong>
+                                <ul class="feature-list mt-2">
+                                    <li>Voir toutes vos bases de données</li>
+                                    <li>Créer de nouvelles bases</li>
+                                    <li>Créer et modifier des tables</li>
+                                    <li>Exécuter des requêtes SQL</li>
+                                    <li>Importer/Exporter des données</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder mt-4">
+                            <div class="screenshot-icon">🌐</div>
+                            <p>Interface de phpMyAdmin</p>
+                        </div>
+
+                        <div class="info-box mt-4">
+                            <h5>💡 Navigation dans phpMyAdmin</h5>
+                            <ul class="mb-0">
+                                <li><strong>Onglet "Bases de données"</strong> : Liste de toutes vos BDD</li>
+                                <li><strong>Onglet "SQL"</strong> : Exécuter des requêtes SQL</li>
+                                <li><strong>Onglet "Importer"</strong> : Importer un fichier SQL</li>
+                                <li><strong>Onglet "Exporter"</strong> : Sauvegarder vos données</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 6: Conseils et Astuces -->
+                <div id="tips" class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div>
+                            <h2 class="step-title">Conseils et Astuces</h2>
+                            <p class="mb-0">Optimisez votre utilisation de Laragon</p>
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h4>🚀 Astuces Pro :</h4>
+
+                        <div class="info-box mb-4">
+                            <h5>📁 Créer un nouveau projet rapidement</h5>
+                            <p>Clic droit sur Laragon → <strong>Quick app</strong> → Choisissez votre framework (Laravel, WordPress, etc.)</p>
+                        </div>
+
+                        <div class="info-box mb-4">
+                            <h5>🌐 URLs automatiques</h5>
+                            <p>Créez un dossier <code>monprojet</code> dans <code>C:\laragon\www</code></p>
+                            <p>Accessible automatiquement via : <code>http://monprojet.test</code></p>
+                        </div>
+
+                        <div class="info-box mb-4">
+                            <h5>⚡ Raccourcis clavier utiles</h5>
+                            <ul class="mb-0">
+                                <li><strong>Ctrl + Alt + L</strong> : Afficher/Masquer Laragon</li>
+                                <li><strong>Ctrl + Alt + T</strong> : Ouvrir le terminal</li>
+                                <li><strong>Ctrl + Alt + E</strong> : Ouvrir l'éditeur de code</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box mb-4">
+                            <h5>🔧 Changer la version de PHP</h5>
+                            <p>Clic droit sur Laragon → <strong>PHP</strong> → Sélectionnez une version</p>
+                            <p class="mb-0">Laragon peut gérer plusieurs versions de PHP simultanément</p>
+                        </div>
+
+                        <div class="warning-box mb-4">
+                            <h5>⚠️ Erreurs courantes et solutions</h5>
+                            <ul class="mb-0">
+                                <li><strong>Port 80 déjà utilisé :</strong> Arrêtez Skype, IIS ou autres serveurs</li>
+                                <li><strong>Port 3306 occupé :</strong> Arrêtez d'autres instances de MySQL</li>
+                                <li><strong>Services ne démarrent pas :</strong> Exécutez Laragon en tant qu'administrateur</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="mt-4">📚 Commandes MySQL utiles :</h4>
+                        <div class="table-custom mt-3">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Commande</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>SHOW DATABASES;</code></td>
+                                        <td>Liste toutes les bases de données</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>USE nom_bdd;</code></td>
+                                        <td>Sélectionner une base</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>SHOW TABLES;</code></td>
+                                        <td>Liste les tables de la BDD</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>DESCRIBE table;</code></td>
+                                        <td>Structure d'une table</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>DROP DATABASE nom;</code></td>
+                                        <td>Supprimer une base</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="info-box mt-4">
+                            <h5>🎓 Pour aller plus loin</h5>
+                            <ul class="mb-0">
+                                <li>Documentation officielle : <code>https://laragon.org/docs/</code></li>
+                                <li>Forum communautaire : <code>https://forum.laragon.org/</code></li>
+                                <li>Tutoriels vidéo sur YouTube</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Récapitulatif final -->
+                <div class="intro-card">
+                    <h2>🎉 Félicitations !</h2>
+                    <p class="mt-3">Vous savez maintenant :</p>
+                    <ul class="feature-list">
+                        <li>Télécharger et installer Laragon</li>
+                        <li>Démarrer les services Apache et MySQL</li>
+                        <li>Créer des bases de données MySQL (3 méthodes)</li>
+                        <li>Utiliser phpMyAdmin et HeidiSQL</li>
+                        <li>Optimiser votre workflow de développement</li>
+                    </ul>
+                    
+                    <div class="text-center mt-4">
+                        <p class="h4">Vous êtes prêt à développer vos projets web ! 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Barre de progression au scroll
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercentage + '%';
+        });
+
+        // Smooth scroll pour la navigation
+        document.querySelectorAll('.quick-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
